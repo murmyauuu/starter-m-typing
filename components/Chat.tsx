@@ -153,9 +153,10 @@ export function Chat() {
             <p>{message.text}</p>
           </div>
         ))}
-        {typingAuthor && <p className="muted">{typingAuthor} печатает…</p>}
         <div ref={bottomRef} />
       </div>
+
+      {typingAuthor && <p className="muted">{typingAuthor} печатает…</p>}
 
       <form className="chat-form" onSubmit={send}>
         <input placeholder="Ваше имя" value={author} onChange={(e) => setAuthor(e.target.value)} />
