@@ -17,6 +17,6 @@ export async function POST(request: Request) {
   }
 
   const message = await createMessage(parsed.value);
-  publish(message);
+  publish({ type: 'message', ...message });
   return NextResponse.json(message, { status: 201 });
 }

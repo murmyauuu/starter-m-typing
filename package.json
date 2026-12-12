@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test lib/post-input.test.ts lib/message-input.test.ts lib/sse.test.ts"
+    "test": "tsx --test lib/post-input.test.ts lib/message-input.test.ts lib/sse.test.ts lib/typing-input.test.ts"
   },
   "dependencies": {
     "next": "^14.2.5",

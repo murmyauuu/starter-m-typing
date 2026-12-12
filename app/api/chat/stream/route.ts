@@ -1,6 +1,5 @@
 import { subscribe } from '@/lib/hub';
 import { formatSse, SSE_HEADERS } from '@/lib/sse';
-import type { Message } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +18,7 @@ export async function GET() {
       };
 
       send({ type: 'ready' });
-      unsubscribe = subscribe((message: Message) => send({ type: 'message', ...message }));
+      unsubscribe = subscribe((event) => send(event));
 
       heartbeat = setInterval(() => {
         try {
