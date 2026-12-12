@@ -11,5 +11,11 @@ export const MessageInput = z.object({
   text: z.string().trim().min(1, 'text is required').max(2000),
 });
 
+export const TypingInput = z.object({
+  author: z.string().trim().min(1, 'author is required').max(50),
+  clientId: z.string().trim().min(1, 'clientId is required').max(100),
+});
+
 export type PostInputType = z.infer<typeof PostInput>;
 export type MessageInputType = z.infer<typeof MessageInput>;
+export type TypingInputType = z.infer<typeof TypingInput>;
